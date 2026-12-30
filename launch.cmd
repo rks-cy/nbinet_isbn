@@ -9,6 +9,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { if (-not (Test
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scrape.ps1" ^
   -InputFile "%~dp0isbn.csv" ^
   -OutputDir "%~dp0grabbed_isbn" ^
+  -SourcesConf "%~dp0sources.conf" ^
+  -FieldsConf "%~dp0fields.conf" ^
   -UserAgent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PowerShellScraper/1.0" ^
   -AcceptLanguage "zh-TW" ^
   -MinDelayMs 500 -MaxDelayMs 900 ^

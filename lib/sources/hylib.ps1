@@ -556,7 +556,8 @@ query {
       -ErrorMessage "HyLib 搜尋回應不是有效 JSON：$($_.Exception.Message)"
   }
 
-  if ($null -ne $searchJson.errors) {
+  # StrictMode-safe: ConvertFrom-Json objects omit missing properties
+  if ($null -ne $searchJson.PSObject.Properties['errors'] -and $null -ne $searchJson.errors) {
     $errMsg = 'HyLib GraphQL search errors'
     try {
       $msgs = @($searchJson.errors | ForEach-Object { [string]$_.message } | Where-Object { $_ })
@@ -638,7 +639,7 @@ query {
       continue
     }
 
-    if ($null -ne $detailJson.errors) {
+    if ($null -ne $detailJson.PSObject.Properties['errors'] -and $null -ne $detailJson.errors) {
       $errMsg = "getBookDetail($sid) GraphQL errors"
       try {
         $msgs = @($detailJson.errors | ForEach-Object { [string]$_.message } | Where-Object { $_ })
